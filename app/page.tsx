@@ -30,7 +30,7 @@ import {
 } from '@/components/domain/marketing';
 
 const TITLE = 'AI测试平台_APP网站小程序自动化测试与质量报告｜TestPilot AI';
-const DESCRIPTION = '一站式AI测试平台，覆盖APP、网站、小程序、快应用与接口，自动生成用例、执行测试并输出质量报告。';
+const DESCRIPTION = '开源多端 AI 测试平台，覆盖 Web、APP、小程序、快应用与 API，支持 AI 用例生成、自动化执行、质量门禁、测试报告、缺陷闭环和多租户 RBAC。';
 const APP_URL = process.env.APP_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
@@ -131,7 +131,7 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-3 text-[11.5px] text-slate-500">
-              无需绑定信用卡 · 内置演示账号 demo@aitest.local / Demo12345! · 支持自有团队注册与数据隔离
+              无需绑定信用卡 · 支持自有团队注册与数据隔离 · 开源代码可独立部署
             </p>
           </div>
 

@@ -6,14 +6,34 @@ English | [简体中文](README.md) | [Gitee mirror](https://gitee.com/yrCode/te
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/changxuelee-gif/testpilot-ai?style=social)](https://github.com/changxuelee-gif/testpilot-ai/stargazers)
 [![Contributions welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Live website](https://img.shields.io/badge/website-test.tengxiangtech.com-2563eb)](https://test.tengxiangtech.com)
 
 **AI test generation · multi-platform execution · quality gates · reports · defect workflows · multi-tenant RBAC**
 
-<img src="public/og-cover.png" alt="TestPilot AI quality workflow" width="100%" />
+[![TestPilot AI website](docs/screenshots/homepage.png)](https://test.tengxiangtech.com)
 
 TestPilot AI is an open-source quality assurance platform for engineering and testing teams. It connects AI-assisted test cases, test execution, quality reports, defects, and CI/CD integration in one multi-tenant application.
 
 > The Chinese [README](README.md) is the complete product and operations guide. This English page provides an overview and the fastest path to running the project locally.
+
+## Live Website
+
+- **Website and hosted app:** <https://test.tengxiangtech.com>
+- **Documentation:** <https://test.tengxiangtech.com/docs>
+- **System status:** <https://test.tengxiangtech.com/status>
+- **Gitee mirror:** <https://gitee.com/yrCode/testpilot-ai>
+
+The hosted site supports registration and team creation. The console screenshots below use the local demo database and fictional sample data; the website screenshot was captured from the live deployment.
+
+## Screenshots
+
+| Quality dashboard | Test case management |
+| :---: | :---: |
+| ![Quality dashboard](docs/screenshots/dashboard.png) | ![Test case management](docs/screenshots/cases.png) |
+| **Report and quality gate** | **Platform admin console** |
+| ![Quality report](docs/screenshots/report-detail.png) | ![Platform admin console](docs/screenshots/admin.png) |
+| **AI case generation** | **Plans and pricing** |
+| ![AI case generation](docs/screenshots/ai-cases-feature.png) | ![Plans and pricing](docs/screenshots/pricing.png) |
 
 ## Features
 
@@ -84,7 +104,7 @@ npm run admin:create -- --email admin@yourcompany.com --password "StrongPass123!
 
 ### Demo Accounts
 
-All seeded demo accounts use `Demo12345!`:
+These accounts are created by `prisma/seed.ts` and use `Demo12345!`. **They are for local demo/test databases only and do not work on a hosted deployment unless that same seed data was installed.** Create a separate administrator in production and remove or disable demo accounts:
 
 | Account | Role |
 | --- | --- |

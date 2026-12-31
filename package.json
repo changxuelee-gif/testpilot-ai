@@ -4,7 +4,7 @@
   "description": "TestPilot AI — 开源多端 AI 质量测试平台",
   "author": "TestPilot AI contributors",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/changxuelee-gif/testpilot-ai#readme",
+  "homepage": "https://test.tengxiangtech.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/changxuelee-gif/testpilot-ai.git"
@@ -14,7 +14,11 @@
   },
   "keywords": [
     "ai-testing",
+    "ai-test-generator",
     "test-management",
+    "test-case-generation",
+    "test-reporting",
+    "defect-management",
     "quality-assurance",
     "automation",
     "playwright",

@@ -8,7 +8,7 @@ import { CookieConsent, AnalyticsScripts } from '@/components/domain/analytics';
 // 公开页面默认缓存 60 秒；后台保存配置时还会主动触发全站重新验证。
 export const revalidate = 60;
 
-const FALLBACK_DESCRIPTION = '一站式AI测试平台，覆盖APP、网站、小程序、快应用与接口，自动生成用例、执行测试并输出质量报告。';
+const FALLBACK_DESCRIPTION = '开源多端 AI 测试平台，覆盖 Web、APP、小程序、快应用与 API，支持 AI 用例生成、自动化执行、质量门禁、测试报告、缺陷闭环和多租户 RBAC。';
 
 const FALLBACK_SITE: PublicSiteConfig = {
   siteName: 'TestPilot AI',
@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: title, template: `%s - ${site.siteName}` },
     description,
     applicationName: site.siteName,
-    keywords: ['AI测试平台', 'APP自动化测试', '网站UI兼容性测试', '小程序测试工具', '接口性能安全测试', '测试报告与缺陷管理'],
+    keywords: ['开源AI测试平台', 'AI用例生成', 'APP自动化测试', '网站UI兼容性测试', '小程序测试工具', 'API接口测试', '质量门禁', '测试报告', '缺陷管理', 'CI/CD测试', '多租户测试管理'],
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },

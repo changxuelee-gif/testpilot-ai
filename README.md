@@ -6,10 +6,11 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/changxuelee-gif/testpilot-ai?style=social)](https://github.com/changxuelee-gif/testpilot-ai/stargazers)
 [![Contributions welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![官网与在线体验](https://img.shields.io/badge/官网-test.tengxiangtech.com-2563eb)](https://test.tengxiangtech.com)
 
 **AI 用例生成 · 多端测试执行 · 质量门禁 · 报告分享 · 缺陷闭环 · 多租户 RBAC**
 
-<img src="public/og-cover.png" alt="TestPilot AI：多端 AI 测试与质量闭环" width="100%" />
+[![TestPilot AI 官网首页](docs/screenshots/homepage.png)](https://test.tengxiangtech.com)
 
 > TestPilot AI 是面向研发与测试团队的开源多端 AI 质量平台，统一生成用例、执行功能/性能/兼容性/接口/安全巡检，并将结果转化为可追踪的质量报告与缺陷。
 
@@ -18,6 +19,25 @@
 - 技术栈：Next.js 14 App Router + React 18 + TypeScript 严格模式 + Tailwind CSS + Prisma 6（MySQL）+ Redis / BullMQ + Nodemailer + Zod + Recharts + Lucide + Vitest + Playwright。
 - 站点域名：`https://test.tengxiangtech.com`（已备案；ICP 备案号、公安备案号等请在管理后台「站点与备案信息」中填写真实内容）。
 - 单体仓库：页面与 REST API 位于同一个 Next.js 应用，测试任务由 Redis + BullMQ 独立 Worker 消费；未配置 Redis 时自动回退进程内队列。
+
+## 在线体验
+
+- **官网与在线使用：** <https://test.tengxiangtech.com>
+- **产品文档：** <https://test.tengxiangtech.com/docs>
+- **服务状态：** <https://test.tengxiangtech.com/status>
+- **Gitee 镜像：** <https://gitee.com/yrCode/testpilot-ai>
+
+现网支持注册并创建独立团队。以下控制台截图来自本地演示数据库，仅包含虚构示例数据；官网截图截自实际运行站点。
+
+## 界面预览
+
+| 质量看板 | 测试用例管理 |
+| :---: | :---: |
+| ![AI 测试质量看板](docs/screenshots/dashboard.png) | ![测试用例管理](docs/screenshots/cases.png) |
+| **质量报告与门禁** | **平台管理后台** |
+| ![质量报告与质量门禁](docs/screenshots/report-detail.png) | ![平台管理后台](docs/screenshots/admin.png) |
+| **AI 用例生成方案** | **套餐与定价** |
+| ![AI 用例生成](docs/screenshots/ai-cases-feature.png) | ![套餐与定价](docs/screenshots/pricing.png) |
 
 ## 快速开始（本地开发）
 
@@ -50,7 +70,7 @@ npm run test:e2e    # Playwright E2E（使用本机 Chrome，自动启动测试�
 
 ## 演示账号与平台管理员
 
-演示账号密码均为 `Demo12345!`（仅用于演示环境，生产请关闭演示账号并修改）：
+以下账号由 `prisma/seed.ts` 创建，密码均为 `Demo12345!`，**仅适用于本地演示/测试数据库，不能用于未初始化这些种子数据的现网环境**。生产环境请使用管理命令创建管理员，并删除或停用演示账号：
 
 | 账号 | 角色 / 团队 | 用途 |
 | --- | --- | --- |

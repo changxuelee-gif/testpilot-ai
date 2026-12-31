@@ -170,6 +170,16 @@ export async function MarketingFooter() {
                 llms.txt
               </Link>
             </li>
+            <li>
+              <a href="https://gitee.com/yrCode/testpilot-ai" target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                Gitee 开源仓库
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/changxuelee-gif/testpilot-ai" target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                GitHub 开源仓库
+              </a>
+            </li>
           </ul>
         </div>
         <div>
