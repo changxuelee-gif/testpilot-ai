@@ -63,8 +63,10 @@ describe('AI 用例生成器', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    process.env.OPENAI_API_KEY = originalKey;
-    process.env.OPENAI_BASE_URL = originalBase;
+    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = originalKey;
+    if (originalBase === undefined) delete process.env.OPENAI_BASE_URL;
+    else process.env.OPENAI_BASE_URL = originalBase;
     resetEnvCache();
   });
 
