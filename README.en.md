@@ -1,6 +1,6 @@
 # TestPilot AI
 
-English | [简体中文](README.md)
+English | [简体中文](README.md) | [Gitee mirror](https://gitee.com/yrCode/testpilot-ai)
 
 [![CI](https://github.com/changxuelee-gif/testpilot-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/changxuelee-gif/testpilot-ai/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -40,6 +40,9 @@ Requirements:
 - Redis 7 (recommended, optional for local development)
 
 ```bash
+git clone https://github.com/changxuelee-gif/testpilot-ai.git
+# Gitee mirror for mainland China: git clone https://gitee.com/yrCode/testpilot-ai.git
+cd testpilot-ai
 npm install
 cp .env.example .env
 ```

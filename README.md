@@ -1,6 +1,6 @@
 # TestPilot AI 多端 AI 质量测试平台
 
-[English](README.en.md) | 简体中文
+[English](README.en.md) | 简体中文 | [Gitee 镜像](https://gitee.com/yrCode/testpilot-ai)
 
 [![CI](https://github.com/changxuelee-gif/testpilot-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/changxuelee-gif/testpilot-ai/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -24,6 +24,9 @@
 前置：Node.js ≥ 18.18、MySQL 8.0+（utf8mb4）、Redis 7（可选但推荐）。
 
 ```bash
+git clone https://github.com/changxuelee-gif/testpilot-ai.git
+# 国内网络也可使用 Gitee 镜像：git clone https://gitee.com/yrCode/testpilot-ai.git
+cd testpilot-ai
 npm install
 cp .env.example .env        # 填写 DATABASE_URL、REDIS_URL、AUTH_SECRET、APP_URL
 npx prisma migrate deploy   # 初始化 MySQL 表结构
