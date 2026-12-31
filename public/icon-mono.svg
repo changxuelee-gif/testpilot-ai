@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><g transform="translate(256 256) scale(0.82) translate(-256 -256)">
+    <g id="core">
+      <!-- 应用窗口外框 -->
+      <rect x="112" y="126" width="288" height="244" rx="34" fill="none" stroke="#3B82F6" stroke-width="12"/>
+      <!-- 窗口标题栏 -->
+      <path d="M132 178 H380" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+      <circle cx="150" cy="152" r="7" fill="#3B82F6" opacity="0.9"/>
+      <circle cx="176" cy="152" r="7" fill="#3B82F6" opacity="0.55"/>
+      <circle cx="202" cy="152" r="7" fill="#3B82F6" opacity="0.35"/>
+      <!-- 字母 T -->
+      <path d="M158 214 H288 V248 H240 V380 H206 V248 H158 Z" fill="#3B82F6"/>
+      <!-- 自动执行准星 + 轨迹 -->
+      <circle cx="336" cy="310" r="44" fill="none" stroke="#3B82F6" stroke-width="11"/>
+      <path d="M336 250 V286 M336 334 V370 M276 310 H312 M360 310 H396" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="336" cy="310" r="10" fill="#3B82F6"/>
+      <!-- 执行轨迹：从 T 底部指向准星的虚线弧 -->
+      <path d="M236 394 C272 412 318 392 336 356" fill="none" stroke="#3B82F6" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 16" opacity="0.85"/>
+    </g>
+  </g></svg>

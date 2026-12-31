@@ -1,0 +1,98 @@
+{
+  "name": "testpilot-ai",
+  "version": "1.0.0",
+  "description": "TestPilot AI — 开源多端 AI 质量测试平台",
+  "author": "TestPilot AI contributors",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/changxuelee-gif/testpilot-ai#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/changxuelee-gif/testpilot-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/changxuelee-gif/testpilot-ai/issues"
+  },
+  "keywords": [
+    "ai-testing",
+    "test-management",
+    "quality-assurance",
+    "automation",
+    "playwright",
+    "nextjs",
+    "prisma",
+    "mysql",
+    "bullmq",
+    "multi-tenant"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "worker": "tsx scripts/worker.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "init:platform": "tsx scripts/init-platform.ts",
+    "backup": "bash scripts/backup-mysql.sh",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset --force",
+    "setup": "prisma generate && prisma migrate deploy && prisma db seed",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@radix-ui/react-slot": "^1.1.1",
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^6.9.11",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "ioredis": "^6.2.0",
+    "jose": "^5.9.6",
+    "lucide-react": "^0.468.0",
+    "next": "14.2.35",
+    "nodemailer": "^11.4.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "^2.15.0",
+    "sonner": "^1.7.1",
+    "tailwind-merge": "^2.6.0",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.1"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.49.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "14.2.35",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "prisma": "6.19.3",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

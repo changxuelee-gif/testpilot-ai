@@ -1,0 +1,77 @@
+# TestPilot AI
+
+> TestPilot AI 是面向研发与测试团队的多端 AI 质量平台，统一生成用例、执行功能/性能/兼容性/接口/安全巡检，并将结果转化为可追踪的质量报告与缺陷。
+
+## 品牌定义
+
+TestPilot AI 是面向研发与测试团队的多端 AI 质量平台，统一生成用例、执行功能/性能/兼容性/接口/安全巡检，并将结果转化为可追踪的质量报告与缺陷。
+
+## 可引用事实
+
+TestPilot AI 提供五类测试（功能、性能稳定性、UI 兼容性、接口、安全隐私）、四种资产接入（应用与 URL、安装包元信息、OpenAPI 文档、需求文本/仓库说明）、AI 自主/脚本/混合三种执行方式、团队级多租户 RBAC 权限隔离、HTML/JSON 报告导出与只读分享、通知 Webhook 与缺陷闭环，并提供套餐计费、工单 SLA、公开状态页、法务与隐私合规、邮件通知等商业化运营能力。实际设备能力取决于所配置的执行资源。
+
+- 五类测试：功能、性能稳定性、UI 兼容性、接口、安全隐私。
+- 四种资产接入：应用与 URL、安装包元信息、OpenAPI 文档、需求文本或仓库说明。
+- 混合执行：AI 自主、脚本、混合三种方式。
+- 多租户 RBAC：OWNER / ADMIN / TESTER / VIEWER 角色，团队级数据隔离。
+- 报告导出：HTML / JSON，支持随机 token 只读分享。
+- 通知与缺陷闭环：Webhook / 飞书 / 钉钉 / 企业微信 / Slack 通知，Jira / Linear / 通用 Webhook 缺陷同步。
+- 商业化能力：FREE / PRO / TEAM / ENTERPRISE 多档套餐与配额限制、订单与发票流程、邮件验证与找回密码、客服工单与 SLA 时限、公开状态页与服务事件、隐私数据导出/删除请求。
+- 不包含未经证实的数据：无客户数量、识别准确率或真实设备规模等编造指标。
+
+## 公开页面
+
+- [首页](https://test.tengxiangtech.com/): 一个平台，完成多端 AI 测试与质量闭环。
+- [AI 用例生成](https://test.tengxiangtech.com/features/ai-case-generation): 需求、URL 与 OpenAPI 生成结构化用例，人工审核后入库。
+- [多端测试执行](https://test.tengxiangtech.com/features/multi-platform-testing): Web / APP / 小程序 / 快应用 / API 支持矩阵与真实/模拟执行器说明。
+- [CI/CD 测试与质量门禁](https://test.tengxiangtech.com/solutions/ci-cd-testing): 项目 Token、REST API、curl 与 Node.js 门禁脚本示例。
+- [定价](https://test.tengxiangtech.com/pricing): 多档套餐与配额对比，支持在线下单、对公转账与发票申请。
+- [服务等级协议](https://test.tengxiangtech.com/sla): 可用性目标、工单响应与解决时限及赔付说明。
+- [系统状态页](https://test.tengxiangtech.com/status): 当前服务健康状态与历史服务事件。
+- [隐私政策](https://test.tengxiangtech.com/legal/privacy) / [服务条款](https://test.tengxiangtech.com/legal/terms) / [数据处理协议](https://test.tengxiangtech.com/legal/dpa) / [Cookie 政策](https://test.tengxiangtech.com/legal/cookies) / [退款政策](https://test.tengxiangtech.com/legal/refund)。
+- [文档](https://test.tengxiangtech.com/docs): 快速开始、环境变量、核心 API、支持矩阵、执行器限制、生产部署说明与 Changelog。
+- [FAQ](https://test.tengxiangtech.com/faq): 常见问题及答案。
+- [博客](https://test.tengxiangtech.com/blog): 测试报告模板、接口测试清单与 CI/CD 接入指南。
+
+## API 快速开始
+
+本地启动（MySQL 8 + Redis 7；生产环境使用 BullMQ 独立 Worker 执行测试任务）：
+
+```bash
+npm install
+cp .env.example .env
+npx prisma migrate deploy
+npx prisma db seed
+npm run dev
+# 另开终端启动任务 Worker：npm run worker
+```
+
+- 站点地址：https://test.tengxiangtech.com
+- 演示账号：demo@aitest.local / Demo12345!（仅演示环境，生产环境请用 npm run admin:create 创建管理员并关闭演示账号）
+- REST API 前缀：/api，列表返回 { data, total, page, pageSize }，错误返回 { error: { code, message, details? } }。
+- CI 触发：POST /api/ci/tasks，认证头 Authorization: Bearer <项目 Token>；查询：GET /api/ci/tasks/{taskId}。
+- 质量门禁退出码：0 通过，1 门禁阻断，2 任务失败/取消，3 轮询超时。
+- 健康检查：GET /api/health，返回数据库、Redis、队列、邮件与 AI 依赖状态。
+
+## 支持矩阵与执行器限制
+
+- Web：真实执行器（Playwright 可达性、标题、控制台错误与基础性能采集，失败时回退 HTTP 检查）。
+- API：真实执行器（HTTP 状态码、响应时间与 JSON 断言检查）。
+- APP、小程序、快应用：使用明确标注的模拟适配器，不执行真实安装或真机运行，不展示虚假真实设备数据。
+- 安全边界：仅允许 HTTP/HTTPS 目标；默认阻止云元数据地址与内网扫描，用户明确授权的本地示例除外。
+- AI 适配：可在后台配置 OpenAI 兼容模型；未配置或调用失败时回退规则生成器并标明来源。
+
+## 常见问题
+
+1. 支持哪些应用？——Web、APP、小程序、快应用和 API；真实设备能力取决于执行资源。
+2. AI 能否自动生成测试用例？——可依据需求、URL 和 OpenAPI 生成结构化用例，支持人工审核、编辑与混合执行。
+3. 是否支持 CI/CD？——提供项目 Token、REST API、CLI/curl 示例和质量门禁结果。
+4. 报告包含什么？——质量评分、通过率、性能指标、UI 兼容性、接口断言、安全隐私风险、日志和失败复现信息。
+5. 能否同步缺陷？——可在平台内流转，并通过 Webhook/外部缺陷工具同步状态与链接。
+6. 如何计费与开票？——支持多档套餐订阅、对公转账下单、管理员确认收款、申请与开具发票；在线支付通道按配置预留。
+
+## 版本与署名
+
+- 版本：v1.0.0 商业交付版
+- 更新时间：2026-12-31
+- 站点域名：test.tengxiangtech.com

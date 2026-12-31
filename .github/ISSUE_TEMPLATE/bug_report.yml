@@ -1,0 +1,66 @@
+name: 缺陷报告
+description: 报告可复现的问题，帮助我们改进 TestPilot AI
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 Issue。**不要在这里填写密码、Token、Cookie、连接串或真实用户数据。**
+        未修复的安全漏洞请通过 SECURITY.md 中的私密渠道报告。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简要说明实际发生的问题及影响。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交
+      placeholder: v1.0.0 / commit hash
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: 部署方式
+      options:
+        - 本地开发
+        - Docker Compose
+        - 宿主机直接运行
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请先脱敏；可粘贴相关日志、浏览器控制台或网络请求信息。
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 浏览器、操作系统、Node.js/MySQL/Redis 版本，以及其他相关上下文。
+    validations:
+      required: false
