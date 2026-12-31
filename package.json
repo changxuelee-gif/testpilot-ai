@@ -34,6 +34,7 @@
     "start": "next start",
     "worker": "tsx scripts/worker.ts",
     "admin:create": "tsx scripts/create-admin.ts",
+    "security:lock-exposed-demo-accounts": "tsx scripts/lock-exposed-demo-accounts.ts",
     "init:platform": "tsx scripts/init-platform.ts",
     "backup": "bash scripts/backup-mysql.sh",
     "lint": "next lint",

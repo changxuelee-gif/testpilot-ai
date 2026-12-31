@@ -10,7 +10,7 @@ English | [简体中文](README.md) | [Gitee mirror](https://gitee.com/yrCode/te
 
 **AI test generation · multi-platform execution · quality gates · reports · defect workflows · multi-tenant RBAC**
 
-[![TestPilot AI website](docs/screenshots/homepage.png)](https://test.tengxiangtech.com)
+[![TestPilot AI quality dashboard](docs/screenshots/dashboard.png)](https://test.tengxiangtech.com)
 
 TestPilot AI is an open-source quality assurance platform for engineering and testing teams. It connects AI-assisted test cases, test execution, quality reports, defects, and CI/CD integration in one multi-tenant application.
 
@@ -27,11 +27,9 @@ The hosted site supports registration and team creation. The console screenshots
 
 ## Screenshots
 
-| Quality dashboard | Test case management |
+| Test case management | Report and quality gate |
 | :---: | :---: |
-| ![Quality dashboard](docs/screenshots/dashboard.png) | ![Test case management](docs/screenshots/cases.png) |
-| **Report and quality gate** | **Platform admin console** |
-| ![Quality report](docs/screenshots/report-detail.png) | ![Platform admin console](docs/screenshots/admin.png) |
+| ![Test case management](docs/screenshots/cases.png) | ![Quality report](docs/screenshots/report-detail.png) |
 | **AI case generation** | **Plans and pricing** |
 | ![AI case generation](docs/screenshots/ai-cases-feature.png) | ![Plans and pricing](docs/screenshots/pricing.png) |
 
@@ -99,22 +97,14 @@ npm run worker
 Open <http://localhost:3000>. `prisma db seed` is for demo/test databases only. To create a production administrator:
 
 ```bash
-npm run admin:create -- --email admin@yourcompany.com --password "StrongPass123!" --name "Platform Admin"
+npm run admin:create -- --email admin@yourcompany.com --password "<strong-random-password>" --name "Platform Admin"
 ```
 
-### Demo Accounts
+### Local Demo Roles
 
-These accounts are created by `prisma/seed.ts` and use `Demo12345!`. **They are for local demo/test databases only and do not work on a hosted deployment unless that same seed data was installed.** Create a separate administrator in production and remove or disable demo accounts:
+The seed script creates local roles for testing `OWNER / ADMIN / TESTER / VIEWER` permissions and tenant isolation. **Their default credentials are intended only for isolated local or test databases and must never be used on a public, shared, or production deployment. Account names and passwords are intentionally not listed in this README.** Remove or disable every seeded account before exposing the application, and create production administrators with unique strong passwords.
 
-| Account | Role |
-| --- | --- |
-| `demo@aitest.local` | Platform administrator and team owner |
-| `admin@aitest.local` | Team administrator |
-| `tester@aitest.local` | Tester |
-| `viewer@aitest.local` | Read-only member |
-| `other@aitest.local` | Owner in another tenant, for isolation testing |
-
-Do not use these accounts in production. The seed script is blocked when `NODE_ENV=production` unless `ALLOW_PRODUCTION_SEED=true` is explicitly set.
+The seed script is blocked when `NODE_ENV=production` unless `ALLOW_PRODUCTION_SEED=true` is explicitly set. If a public or production deployment ever imported earlier seed data, run `npm run security:lock-exposed-demo-accounts` to audit exposed passwords, then append `-- --execute` to disable matching accounts and invalidate their active sessions. Accounts using other passwords are untouched.
 
 ## Environment Variables
 

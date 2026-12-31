@@ -49,7 +49,7 @@ npm run dev
 ```
 
 - 站点地址：https://test.tengxiangtech.com
-- 本地种子演示账号：demo@aitest.local / Demo12345!（仅适用于执行过 prisma db seed 的本地演示/测试数据库，不是现网通用账号；生产环境请用 npm run admin:create 创建管理员并停用演示账号）
+- 安全提示：prisma/seed.ts 中的演示角色和默认凭据仅适用于隔离的本地/测试数据库，不得用于公网或生产环境；部署前请删除或停用全部种子账号，并使用 npm run admin:create 创建独立的正式管理员。
 - REST API 前缀：/api，列表返回 { data, total, page, pageSize }，错误返回 { error: { code, message, details? } }。
 - CI 触发：POST /api/ci/tasks，认证头 Authorization: Bearer <项目 Token>；查询：GET /api/ci/tasks/{taskId}。
 - 质量门禁退出码：0 通过，1 门禁阻断，2 任务失败/取消，3 轮询超时。

@@ -145,7 +145,7 @@ export default function LoginPage() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="text-[12.5px] font-medium text-ink">演示账号（仅本地开发环境显示）</div>
-              <div className="mt-0.5 font-mono text-[12px] text-muted">demo@aitest.local / Demo12345!</div>
+              <div className="mt-0.5 text-[12px] text-muted">仅限隔离的本地数据库，请勿用于公网或生产环境</div>
             </div>
             <Button
               variant="secondary"
@@ -160,7 +160,7 @@ export default function LoginPage() {
             </Button>
           </div>
           <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
-            其他演示角色：admin@aitest.local（管理员）、tester@aitest.local（测试负责人）、viewer@aitest.local（只读），密码相同；other@aitest.local 属于另一个团队，用于验证租户隔离。demo 与 admin 同时为平台管理员，可进入 /admin 后台。
+            种子脚本还会创建管理员、测试负责人、只读成员和另一团队账号，用于验证角色权限与租户隔离。公网或生产环境不得保留这些默认账号。
           </p>
         </div>
       ) : null}

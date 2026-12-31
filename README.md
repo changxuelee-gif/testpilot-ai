@@ -10,7 +10,7 @@
 
 **AI 用例生成 · 多端测试执行 · 质量门禁 · 报告分享 · 缺陷闭环 · 多租户 RBAC**
 
-[![TestPilot AI 官网首页](docs/screenshots/homepage.png)](https://test.tengxiangtech.com)
+[![TestPilot AI 质量看板](docs/screenshots/dashboard.png)](https://test.tengxiangtech.com)
 
 > TestPilot AI 是面向研发与测试团队的开源多端 AI 质量平台，统一生成用例、执行功能/性能/兼容性/接口/安全巡检，并将结果转化为可追踪的质量报告与缺陷。
 
@@ -31,11 +31,9 @@
 
 ## 界面预览
 
-| 质量看板 | 测试用例管理 |
+| 测试用例管理 | 质量报告与门禁 |
 | :---: | :---: |
-| ![AI 测试质量看板](docs/screenshots/dashboard.png) | ![测试用例管理](docs/screenshots/cases.png) |
-| **质量报告与门禁** | **平台管理后台** |
-| ![质量报告与质量门禁](docs/screenshots/report-detail.png) | ![平台管理后台](docs/screenshots/admin.png) |
+| ![测试用例管理](docs/screenshots/cases.png) | ![质量报告与质量门禁](docs/screenshots/report-detail.png) |
 | **AI 用例生成方案** | **套餐与定价** |
 | ![AI 用例生成](docs/screenshots/ai-cases-feature.png) | ![套餐与定价](docs/screenshots/pricing.png) |
 
@@ -68,23 +66,17 @@ npm test            # Vitest 单元测试与 API 路由权限/隔离测试
 npm run test:e2e    # Playwright E2E（使用本机 Chrome，自动启动测试服务）
 ```
 
-## 演示账号与平台管理员
+## 本地演示角色与平台管理员
 
-以下账号由 `prisma/seed.ts` 创建，密码均为 `Demo12345!`，**仅适用于本地演示/测试数据库，不能用于未初始化这些种子数据的现网环境**。生产环境请使用管理命令创建管理员，并删除或停用演示账号：
+种子脚本会创建用于验证 `OWNER / ADMIN / TESTER / VIEWER` 权限和多租户隔离的本地演示角色。**这些角色及其默认凭据只适用于隔离的本地或测试数据库，请勿在任何公网、生产或共享环境中使用；README 不再列出这些账号。** 部署到公网前，应删除或停用全部种子账号，并为正式管理员设置独立的强随机密码。
 
-| 账号 | 角色 / 团队 | 用途 |
-| --- | --- | --- |
-| `demo@aitest.local` | OWNER · 「云享质量团队」· 平台管理员 | 主演示账号，可访问控制台与 `/admin` 管理后台 |
-| `admin@aitest.local` | ADMIN · 同一团队 · 平台管理员 | 团队成员管理演示 + 管理后台 |
-| `tester@aitest.local` | TESTER · 同一团队 | 可编写用例、创建任务、提交缺陷，不能管理成员与集成 |
-| `viewer@aitest.local` | VIEWER · 同一团队 | 只读成员，写操作返回 403 |
-| `other@aitest.local` | OWNER · 「星河质量团队」 | 用于验证多租户隔离 |
-
-生产环境创建平台管理员：
+生产环境请使用独立邮箱和强随机密码创建平台管理员：
 
 ```bash
-npm run admin:create -- --email admin@yourcompany.com --password "StrongPass123!" --name "平台管理员"
+npm run admin:create -- --email admin@yourcompany.com --password "<强随机密码>" --name "平台管理员"
 ```
+
+如果公网或生产环境曾导入过早期种子数据，请先运行 `npm run security:lock-exposed-demo-accounts` 核查；确认结果后追加 `-- --execute`，即可停用仍在使用公开默认密码的账号并使其现有会话失效。该命令不会处理使用其他密码的正常账号。
 
 也可以将邮箱加入环境变量 `PLATFORM_ADMIN_EMAILS`（注册时自动授予平台管理员），或登录后在「管理后台 → 客户与团队」中把已有用户设为平台管理员。
 
